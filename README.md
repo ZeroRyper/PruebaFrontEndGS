@@ -9,4 +9,31 @@ Se agregaron validaciones básicas para evitar que el formulario pueda enviarse 
 
 En general, el objetivo fue mantener el código ordenado, modular y fácil de mantener.
 
+🚀 Cómo correr el proyecto
+
+Asegúrense de tener instalados:
+
+Node.js (versión recomendada: LTS)
+
+Angular CLI
+
+Si no tienen Angular CLI instalado:
+
+npm install -g @angular/cli
+
+1. Instalar dependencias
+npm install
+
+2. Levantar el servidor de desarrollo
+ng serve --open
+
+
+O si necesitan especificar un puerto:
+
+ng serve --port=4200
+
+
+El proyecto estará disponible aquí:
+http://localhost:4200
+
 
