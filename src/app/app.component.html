@@ -1,0 +1,11 @@
+<div class="app">
+  <app-sidebar></app-sidebar>
+
+  <div class="container">
+    <app-navbar [progress]="progress"></app-navbar>
+
+    <app-main-content
+      (progressChange)="updateProgress($event)"
+    ></app-main-content>
+  </div>
+</div>

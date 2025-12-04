@@ -1,1 +1,86 @@
-/* You can add global styles to this file, and also import other style files */
+:root{
+  --bg:#f6f7fb;
+  --accent:#2d7cf7;
+  --muted:#666;
+  --card:#fff;
+  --sidebar:#e2e2e2;
+}
+
+*{ box-sizing:border-box }
+
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Inter,Segoe UI,Roboto,Arial;
+  background:var(--bg);
+  color:#222;
+}
+
+/* ===== Estilos del layout ===== */
+.app{
+  display:grid;
+  grid-template-columns:4rem 4rem;
+}
+
+.container{
+  display:grid;
+  min-height:0;
+  width:95vw;
+}
+
+.card{
+  background:var(--card);
+  border-radius:8px;
+  padding:16px;
+  box-shadow:0 1px 4px rgba(20,20,50,0.04);
+  border:1px solid #e9edf3;
+}
+
+.link-item{
+  font-size:16px;
+  font-weight:500;
+  color:#0077cc;
+  cursor:pointer;
+  position:relative;
+  display:inline-block;
+  padding-bottom:3px;
+  transition:color .3s ease;
+}
+
+.link-item::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:0%;
+  height:2px;
+  background:#0077cc;
+  transition:width .3s ease;
+}
+
+.link-item:hover{
+  color:#005fa3;
+}
+
+.link-item:hover::after{
+  width:100%;
+}
+
+/* -------------------------------------------- */
+/* Extra para móviles pequeños (<900px)         */
+/* -------------------------------------------- */
+@media(max-width:900px){
+  .app{
+    grid-template-columns:1fr;
+  }
+
+  .container{
+    width:100vw;
+  }
+}
+
+@media(max-width:600px){
+  .content{
+    padding:4px;
+  }
+}

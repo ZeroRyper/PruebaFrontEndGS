@@ -1,0 +1,16 @@
+<div *ngIf="open" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal card">
+    <div style="display:flex; justify-content:space-between; align-items:center">
+      <h3>Resumen (JSON)</h3>
+      <button class="btn" (click)="onClose()">Cerrar</button>
+    </div>
+
+    <div style="margin-top:10px" class="pre">
+      <pre style="margin:0">{{ payload | json }}</pre>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; margin-top:12px">
+      <button class="btn primary" (click)="onClose()">Cerrar y continuar</button>
+    </div>
+  </div>
+</div>

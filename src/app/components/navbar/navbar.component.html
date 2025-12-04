@@ -1,0 +1,33 @@
+<header class="navbar">
+  <div class="brand">
+    <div class="logo">@</div>
+    <div class="title">Biométricos</div>
+  </div>
+
+  <div class="right-block">
+    <div class="top-row">
+      <div class="bell">
+        🔔 <span class="badge">2</span>
+      </div>
+
+      <div class="person">
+        <div class="name">Paco Rion</div>
+        <div class="role">Agente Mesa</div>
+      </div>
+
+      <div class="avatar"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="folio-row">
+      <div class="folio-label">Estado del Folio</div>
+
+      <div class="folio-bar">
+        <div class="folio-fill" [style.width.%]="progress"></div>
+      </div>
+
+      <div class="folio-pct">{{ progress }}%</div>
+    </div>
+  </div>
+</header>

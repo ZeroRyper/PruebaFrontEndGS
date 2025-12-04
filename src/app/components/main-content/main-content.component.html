@@ -1,0 +1,334 @@
+<main class="content">
+  <div class="card">
+    <div class="header-grid">
+      <div class="cell">
+        <div class="label">Nombre de Cliente</div>
+        <div>{{ client.name }}</div>
+      </div>
+      <div class="cell">
+        <div class="label">Fecha de Folio</div>
+        <div>{{ client.folioDate }}</div>
+      </div>
+      <div class="cell">
+        <div class="label">Folio SAC</div>
+        <div>{{ client.folioSAC }}</div>
+      </div>
+      <div class="cell">
+        <div class="label">Folio MV</div>
+        <div>{{ client.folioMV }}</div>
+      </div>
+      <div class="cell">
+        <div class="label">Registrado</div>
+        <div>{{ client.registered ? 'Yes' : 'No' }}</div>
+      </div>
+
+      <div class="cell">
+        <div class="link-item">Options</div>
+      </div>
+
+      <div class="cell">
+        <div class="link-item">Details</div>
+      </div>
+    </div>
+
+    <!-- Botones documentos / Select Expediente-->
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      "
+    >
+      <form [formGroup]="form" style="width: 100%">
+        <div class="buttons-row">
+
+          <select formControlName="expediente" style="padding: 8px; width: 240px">
+            <option value="" disabled selected>Selecciona tipo de expediente</option>
+            <option value="Expendiente Credito">Expendiente Credito</option>
+            <option value="Expendiente Captacion">Expendiente Captacion</option>
+          </select>
+
+          <button
+            class="btn"
+            [ngClass]="{ primary: galleryType === 'Identificación' }"
+            (click)="setGalleryTo('Identificación')"
+          >
+            Identificación
+          </button>
+
+          <button
+            class="btn"
+            [ngClass]="{ primary: galleryType === 'Comprobante' }"
+            (click)="setGalleryTo('Comprobante')"
+          >
+            Comprobante
+          </button>
+
+          <button
+            class="btn"
+            [ngClass]="{ primary: galleryType === 'Propiedad' }"
+            (click)="setGalleryTo('Propiedad')"
+          >
+            Propiedad
+          </button>
+
+          <button
+            class="btn"
+            [ngClass]="{ primary: galleryType === 'Contrato' }"
+            (click)="setGalleryTo('Contrato')"
+          >
+            Contrato
+          </button>
+
+          <button
+            class="btn"
+            [ngClass]="{ primary: galleryType === 'Contacto' }"
+            (click)="setGalleryTo('Contacto')"
+          >
+            Contacto
+          </button>
+
+          <button
+            class="btn"
+            [ngClass]="{ primary: galleryType === 'Fotografía' }"
+            (click)="setGalleryTo('Fotografía')"
+          >
+            Fotografía
+          </button>
+
+        </div>
+      </form>
+    </div>
+
+    <app-image-gallery
+      [images]="images"
+      [galleryType]="galleryType"
+    ></app-image-gallery>
+
+    <!-- Check Group 1 -->
+    <div class="check-group">
+      <div style="font-weight: 700">
+        Selecciona tu respuesta de acuerdo a lo que visualizas en las fotografías
+      </div>
+
+      <!-- P1 -->
+      <div class="check-row">
+        <div style="flex: 1">
+          <div style="font-size: 13px; color: #555">
+            ¿La digitalización de la ID para este folio está a color?
+          </div>
+        </div>
+
+        <div class="checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="form.value.idDigitized === 'SI'"
+              (change)="toggleCheck('idDigitized', 'SI')"
+            />
+            SI
+          </label>
+        </div>
+
+        <div class="checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="form.value.idDigitized === 'NO'"
+              (change)="toggleCheck('idDigitized', 'NO')"
+            />
+            NO
+          </label>
+        </div>
+
+        <div class="checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="form.value.idDigitized === 'NA'"
+              (change)="toggleCheck('idDigitized', 'NA')"
+            />
+            No Aplica
+          </label>
+        </div>
+      </div>
+
+      <!-- P2 -->
+      <div class="check-row">
+        <div style="flex: 1">
+          <div style="font-size: 13px; color: #555">
+            ¿Los datos en ambas ID, expediente y digitalizada coinciden?
+          </div>
+        </div>
+
+        <div class="checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="form.value.bothMatch === 'SI'"
+              (change)="toggleCheck('bothMatch', 'SI')"
+            />
+            SI
+          </label>
+        </div>
+
+        <div class="checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="form.value.bothMatch === 'NO'"
+              (change)="toggleCheck('bothMatch', 'NO')"
+            />
+            NO
+          </label>
+        </div>
+
+        <div class="checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="form.value.bothMatch === 'NA'"
+              (change)="toggleCheck('bothMatch', 'NA')"
+            />
+            No Aplica
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Links Externos -->
+    <div style="margin-top: 8px">
+      <div style="font-weight: 700; margin-bottom: 8px">Links Externos</div>
+      <div style="display: flex; gap: 8px; margin-bottom: 8px">
+
+        <button
+          class="btn"
+          [ngClass]="{ primary: selectedExternal === 'INE' }"
+          (click)="selectExternal('INE')"
+        >
+          INE
+        </button>
+
+        <button
+          class="btn"
+          [ngClass]="{ primary: selectedExternal === 'CURP' }"
+          (click)="selectExternal('CURP')"
+        >
+          CURP
+        </button>
+
+        <button
+          class="btn"
+          [ngClass]="{ primary: selectedExternal === 'SEPOMEX' }"
+          (click)="selectExternal('SEPOMEX')"
+        >
+          SEPOMEX
+        </button>
+
+        <button
+          class="btn"
+          [ngClass]="{ primary: selectedExternal === 'Otros' }"
+          (click)="selectExternal('Otros')"
+        >
+          Otros
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Check group 2 -->
+    <div class="check-group">
+      <div style="font-weight: 700">
+        Selecciona tu respuesta de acuerdo al resultado de la búsqueda
+      </div>
+
+      <div class="check-row">
+        <div style="flex: 1">
+          <div style="font-size: 13px; color: #555">
+            ¿La información devuelta por tus consultas es vigente?
+          </div>
+        </div>
+
+        <div class="checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="form.value.vigencia === 'si'"
+              (change)="toggleCheck('vigencia', 'si')"
+            />
+            SI
+          </label>
+        </div>
+
+        <div class="checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="form.value.vigencia === 'no'"
+              (change)="toggleCheck('vigencia', 'no')"
+            />
+            NO
+          </label>
+        </div>
+
+        <div class="checkbox">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="form.value.vigencia === 'na'"
+              (change)="toggleCheck('vigencia', 'na')"
+            />
+            No Aplica
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Respuesta Solicitud final -->
+    <form [formGroup]="form">
+      <div class="response-box card" style="margin-top: 12px">
+        <div class="response-left">
+          <div style="font-weight: 700; margin-bottom: 6">RESPUESTA DE SOLICITUD</div>
+
+          <div style="margin-bottom: 10px">
+            <label style="display: block; font-size: 13px; margin-bottom: 6">Respuesta</label>
+            <select formControlName="respuesta" style="padding: 8px; width: 240px">
+              <option [ngValue]="null" disabled>Selecciona una opción</option>
+              <option value="Aprobada">Aprobada</option>
+              <option value="Rechazada">Rechazada</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="display: block; font-size: 13px; margin-bottom: 6">Motivo</label>
+            <select formControlName="motivo" style="padding: 8px; width: 240px">
+              <option [ngValue]="null" disabled>Selecciona un motivo</option>
+              <option value="Foto No Coincide">Fotografía del Cliente no Coincide</option>
+              <option value="Borroso">Fotografía Borrosa o manipulada</option>
+              <option value="No Visible">Fotografía no visible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="response-right">
+          <label style="display: block; font-size: 13px; margin-bottom: 6">Observaciones</label>
+          <textarea
+            formControlName="observaciones"
+            placeholder="Observaciones......"
+            style="width: 100%; height: 120px; padding: 10px"
+          ></textarea>
+          <div style="display: flex; justify-content: flex-end; margin-top: 8px">
+            <button class="btn primary" type="button" (click)="finalize()">Finalizar</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <app-modal
+    [open]="modalOpen"
+    [payload]="payload"
+    (close)="closeModal()"
+  ></app-modal>
+</main>
